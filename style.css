@@ -1,0 +1,1559 @@
+/* Main page styling */
+
+.mainContainer {
+  background-color: #e44644; /* fallback; the page scripts replace it with a random color */
+  /*background-blend-mode: difference;*/
+  image-rendering: smooth;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* The whole page scrolls (not the icon box) when the icons are taller than the window; the
+     title bar, nav, modals and 42 panels are position: fixed, so they stay where they are */
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+ol{margin:0;padding:0}table td,table th{padding:0}.c5{color:#0000ff;font-weight:700;text-decoration:none;vertical-align:baseline;font-size:11pt;font-family:"Courier New";font-style:normal}.c2{color:#0000ff;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:11pt;font-family:"Courier New";font-style:normal}.c12{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:11pt;font-family:"Arial";font-style:normal}.c3{-webkit-text-decoration-skip:none;color:#0000ff;font-weight:400;text-decoration:underline;text-decoration-skip-ink:none;font-family:"Courier New"}.c0{padding-top:0pt;padding-bottom:0pt;line-height:1.15;text-align:left}.c10{text-decoration:none;vertical-align:baseline;font-size:11pt;font-style:italic}.c6{padding-top:0pt;padding-bottom:0pt;line-height:1.0;text-align:left}.c13{background-color:#ffffff;max-width:576pt;padding:18pt 18pt 18pt 18pt}.c9{font-family:"Courier New";color:#0000ff;font-weight:700}.c7{font-family:"Courier New";color:#0000ff;font-weight:400}.c4{color:inherit;text-decoration:inherit}.c1{orphans:2;widows:2}.c8{height:11pt}.c11{font-style:italic}.title{padding-top:0pt;color:#000000;font-size:26pt;padding-bottom:3pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}.subtitle{padding-top:0pt;color:#666666;font-size:15pt;padding-bottom:16pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}li{color:#000000;font-size:11pt;font-family:"Arial"}p{margin:0;color:#000000;font-size:11pt;font-family:"Arial"}h1{padding-top:20pt;color:#000000;font-size:20pt;padding-bottom:6pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h2{padding-top:18pt;color:#000000;font-size:16pt;padding-bottom:6pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h3{padding-top:16pt;color:#434343;font-size:14pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h4{padding-top:14pt;color:#666666;font-size:12pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h5{padding-top:12pt;color:#666666;font-size:11pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h6{padding-top:12pt;color:#666666;font-size:11pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;font-style:italic;orphans:2;widows:2;text-align:left}
+
+/* glyphs and buttons*/
+
+.button {
+  width: 178px;
+  height: 48px;
+}
+
+.glyph {
+  width: 96px;
+  height: 96px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;   
+}
+
+.buttonIcon {
+  width: 100%;
+  transform: rotate3d(0, 1, 0, 0deg);
+  transition: 0.5s;
+}
+
+.glyphIcon {
+  width: 100%;
+  transform: rotate3d(0, 1, 0, 0deg);
+  transition: 0.5s;
+}
+
+.button:hover {
+  cursor: pointer;
+}
+
+.glyph:hover {
+  cursor: pointer;
+}
+
+/* Mouse-over halo: the same glow the modals have, in the page's inverted color
+   (--morph-start is set to that color by scripts.js / gallery.js). drop-shadow
+   follows the icon's shape, so transparent PNGs glow around their outline. */
+.button:hover .buttonIcon,
+.glyph:hover .glyphIcon,
+.button--fortytwo:hover img,
+.button--organ:hover .button--organ__icon,
+.button--bassSynth:hover .button--bassSynth__icon,
+.button--drumMachine:hover .button--drumMachine__icon,
+.button--sampler:hover .button--sampler__icon,
+.button--mixer:hover .button--mixer__icon,
+.button--waaavesApp:hover .button--waaavesApp__icon,
+.button--sandin:hover .button--sandin__icon,
+.button--galleryHands:hover .button--galleryHands__icon {
+  filter: drop-shadow(0 0 16px var(--morph-start, #ff6347))
+    drop-shadow(0 0 32px var(--morph-start, #ff6347));
+}
+
+.button--colordata:hover {
+  box-shadow: 0px 0px 32px var(--morph-start, #ff6347);
+}
+
+/* Header buttons for the 42 game (Scorecard, Game Table), just left of the color data
+   button. fortytwo.js shows/hides the controls by setting display (flex when it has
+   buttons, none when empty). */
+.titleBar__left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.titleBar__controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Header and navigation */
+
+.titleBar {
+  /*border: 5px outset yellowgreen;*/
+  background: transparent;
+  position: fixed;
+  left: 2;
+  right: 2;
+  top: 20px; /* Added padding from top of screen */
+  width: 100%;
+  min-height: 30px; /* grows with the logo box; nav position follows (see scripts.js) */
+  /* [color data + CV] [logo] [app launchers]: the middle column is the logo, and the two
+     side columns are equal so the logo stays centered on the page */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.titleBar .logoContainer {
+  grid-column: 2;
+}
+
+.titleBar .titleBar__left {
+  grid-column: 1;
+  justify-self: end; /* sits right next to the logo box */
+}
+
+/* the Home button on the gallery pages sits where the color data button is on the main page */
+.titleBar .button--home,
+.titleBar .button--resume {
+  margin: 0; /* titleBar__left gap handles spacing next to the color data button */
+}
+
+/* right of the logo: Video Playground, Drums, Organ, Bass */
+.titleBar .titleBar__right {
+  grid-column: 3;
+  justify-self: start; /* sits right next to the logo box */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav {
+  /*border: 5px outset yellowgreen;*/
+  background: transparent;
+  position: fixed;
+  left: 2;
+  right: 2;
+  top: 60px; /* Position below title bar (20px + 30px height + 10px space) */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center; /* icons are centered under the title bar */
+}
+
+.nav__modules,
+.nav__extras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* Gallery page nav buttons (Home, List of Works, ...) match the CV button on the main page
+   (.button--resume below): inverted-color fill, page-color text, logo font. */
+.button.button--home,
+.button.button--info,
+.button.button--waaaves,
+.button.button--gallery3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  height: 44px;
+  margin: 8px;
+  padding: 0 0.75rem;
+  border: 1px solid lime;
+  background-color: var(--morph-start, black);
+  color: var(--page-bg, #000000);
+  font-family: "MingLiU", serif;
+  font-style: italic;
+  font-stretch: ultra-expanded;
+  font-weight: bold;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--home:hover,
+.button--info:hover,
+.button--waaaves:hover,
+.button--gallery3d:hover {
+  box-shadow: 0px 0px 32px var(--morph-start, #ff6347);
+}
+
+/* Glyphs placed in the nav line up with the top of the row */
+.nav .glyph {
+  vertical-align: top;
+}
+
+/* Module row: drums, bass, organ, sampler, mixer, video playground */
+.button--drumMachine,
+.button--bassSynth,
+.button--organ,
+.button--sampler,
+.button--mixer,
+.button--waaavesApp,
+.button--sandin,
+.button--galleryHands {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100px;
+  height: 100px;
+  margin: 8px;
+  padding: 0;
+  vertical-align: top;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.button--drumMachine__icon,
+.button--bassSynth__icon,
+.button--organ__icon,
+.button--sampler__icon,
+.button--mixer__icon,
+.button--waaavesApp__icon,
+.button--sandin__icon,
+.button--galleryHands__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: rotate3d(0, 1, 0, 0deg);
+  transition: 0.5s;
+}
+
+/* The domino back (reverse.png) is a portrait image; it is laid on its side so it
+   fills a 200x100 landscape slot. */
+.button--fortytwo {
+  display: inline-block;
+  position: relative;
+  width: 200px;
+  height: 100px;
+  margin: 8px;
+  vertical-align: top;
+  cursor: pointer;
+}
+
+.button--fortytwo img {
+  display: block;
+  position: absolute;
+  width: 100px;
+  height: 200px;
+  left: 50px;
+  top: -50px;
+  object-fit: contain;
+  transform: rotate(90deg);
+  transition: 0.5s;
+}
+
+/* "Play 42" text box over the domino, styled like the modal headers:
+   transparent, lime outline, logo font, inverted color */
+.button--fortytwo__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  border: 1px solid lime;
+  background-color: transparent;
+  color: var(--morph-start, #000000);
+  font-family: "MingLiU", serif;
+  font-style: italic;
+  font-stretch: ultra-expanded;
+  font-weight: bold;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+
+
+/* Color data icon: a lime-outlined box filled with the inverted color (fill set by scripts.js) */
+.button--colordata {
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
+  width: 44px; /* a little shorter than the logo box beside it */
+  height: 44px;
+  margin: 0;
+  border: 1px solid lime;
+  background-color: transparent; /* replaced by the inverted color */
+  cursor: pointer;
+}
+
+/* CV button: filled with the inverted color (fill and text color set by scripts.js),
+   label styled like "Play 42", box hugs the text with a little side padding */
+.button.button--resume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  height: 44px; /* same height as the color data button */
+  margin: 8px;
+  padding: 0 0.75rem;
+  border: 1px solid lime;
+  background-color: var(--morph-start, black);
+  color: var(--page-bg, #000000);
+  font-family: "MingLiU", serif;
+  font-style: italic;
+  font-stretch: ultra-expanded;
+  font-weight: bold;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+}
+
+.button--resume:hover {
+  box-shadow: 0px 0px 32px var(--morph-start, #ff6347);
+}
+
+
+
+.back {
+  display: inline-block;
+  margin: 8px;
+  border: 1px solid lime;
+  color: var(--lime-text, lime);
+  background-color: black;   
+  text-align: center; 
+}
+
+.glyph--uploadIThought {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--uploadIIThoughts {
+  display: inline-block;
+  margin: 8px;
+}
+
+/* moss composites glyphs*/
+
+
+.glyph--dancingTriangle {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--marchComp3-6 {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--marchComp3-8 {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--marchComp3-18 {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--marchComp3-31 {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--mossComposite {
+  display: inline-block;
+  margin: 8px;
+}
+
+/* the video library: every video gets one of these (assets/js/videoLibrary.js) */
+.glyph--video {
+  display: inline-block;
+  margin: 8px;
+}
+
+.modalContainer--video {
+  display: none;
+  min-width: 0;
+  background-color: #000000;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+.modalContainer--video video,
+.modalContainer--video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.glyph--beees01 {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--beees02 {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--beees03 {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--peopleDoingMoves {
+  display: inline-block;
+  margin: 8px;
+}
+
+/* photon playground glyph */
+
+.glyph--photonPlayground {
+  display: inline-block;
+  margin: 8px;
+}
+
+
+
+.glyph--hausaufgabe {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--horses {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--wesleyanBirds {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--ballet {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--dancyArms {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--dancers {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--mercuralia {
+  display: inline-block;
+  margin: 8px;
+}
+
+.glyph--grass {
+  display: inline-block;
+  margin: 8px;
+}
+
+
+
+/* land buoy containers */
+
+.landbuoyContainers{
+  image-rendering: smooth;
+  position: absolute; /* scrolls with the page (.mainContainer), never on its own */
+  top: var(--lb-top, 184px); /* scripts.js sets --lb-top to just below the nav bar */
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start; /* let the green box be only as tall as its content */
+  box-sizing: border-box;
+}
+
+/* The green box: sizes itself to the glyphs inside it */
+.landbuoy{
+  border: 1px solid lime;
+  box-sizing: border-box; /* padding and border are included in the width */
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+  padding: 5px;
+  margin: 5px;
+}
+
+.landbuoyProjects{
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glyphs wrap onto new rows; top-align so rows have no stray baseline gaps */
+.landbuoyProjects .glyph {
+  vertical-align: top;
+}
+
+
+
+
+
+
+
+
+/* Channel selection toggles */
+
+.logoContainer {
+  display: inline-block;
+  align-items: center;
+  border: 1px solid lime; /* the green box, same as the nav buttons */
+  line-height: 1.1;
+  transition: opacity 1s;
+  opacity: 1;
+  color: #f44644; /* fallback; scripts.js sets the inverted random color */
+  font-size: 50px;
+  font-style: italic;
+  font-stretch: ultra-expanded;
+  font-weight: bold;
+  font-family: "MingLiU", serif;
+}
+
+.logoContainer__inner {
+  /*border: 5px outset blue;*/
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  margin: 0;
+  padding: 0 16px;
+}
+
+/* Modal styling */
+
+.modalContainer {
+  position: fixed;
+  min-width: 400px;
+  max-width: 10000px;
+  background-color: #eaeaea;
+  display: flex;
+  flex-direction: column;
+  touch-action: none; /* Prevent browser touch interference */
+}
+
+.modalContainer:hover {
+  cursor: move;
+}
+
+.modalContainer[style*="display: block"] {
+  display: flex !important;
+}
+
+.modalContainer--resume {
+  display: none;
+  top: 5%;
+  bottom: 10%;
+  right: 25%;
+  width: 30%;
+  height: 80vh;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+
+}
+
+/* The one shifting-background animation, used by every animated modal. The palette cycle
+   starts (and ends) at the page's inverted color: --morph-start is set on <html> by
+   scripts.js / gallery.js (the orange is only a fallback). */
+@keyframes morphFromInverse {
+  0% { background-color: var(--morph-start, #ff9966); }
+  10% { background-color: #9999ff; }
+  20% { background-color: #cc66ff; }
+  30% { background-color: #ff99ff; }
+  40% { background-color: #ff9966; }
+  50% { background-color: #99ff66; }
+  60% { background-color: #66ff99; }
+  70% { background-color: #33ccff; }
+  90% { background-color: #0066ff; }
+  100% { background-color: var(--morph-start, #ff9966); }
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.modalContainer--info {
+  display: none;
+  top: 10%;
+  bottom: 5%;
+  right: 20%;
+  width: 30%;
+  height: 80vh;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+}
+
+/* Video Waaaves guide modal: wider than the others, since the guide has tables */
+.modalContainer--waaavesGuide {
+  display: none;
+  top: 10%;
+  left: 20%;
+  width: 60%;
+  height: 80vh;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+}
+
+/* The rendered markdown */
+.waaavesGuide {
+  color: #000000;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.waaavesGuide h1 { font-size: 1.6rem; margin: 1rem 0 0.5rem; }
+.waaavesGuide h2 { font-size: 1.3rem; margin: 1.6rem 0 0.5rem; border-bottom: 1px solid #000000; }
+.waaavesGuide h3 { font-size: 1.1rem; margin: 1.2rem 0 0.4rem; }
+.waaavesGuide p { margin: 0.6rem 0; }
+.waaavesGuide hr { border: 0; border-top: 1px solid #000000; margin: 1.2rem 0; }
+.waaavesGuide ul, .waaavesGuide ol { padding-left: 1.4rem; }
+.waaavesGuide code {
+  font-family: "Courier New", monospace;
+  font-size: 0.9em;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 0 0.25em;
+}
+.waaavesGuide pre {
+  background: rgba(255, 255, 255, 0.55);
+  padding: 0.6rem 0.8rem;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.waaavesGuide pre code { background: none; padding: 0; white-space: pre; }
+.waaavesGuide table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.8rem 0;
+}
+.waaavesGuide th, .waaavesGuide td {
+  border: 1px solid #000000;
+  padding: 0.3rem 0.5rem;
+  vertical-align: top;
+  text-align: left;
+}
+.waaavesGuide th { background: rgba(255, 255, 255, 0.4); }
+
+/* The CV modal is dragged by its header only; the body keeps the normal cursor */
+.modalContainer--resume:hover {
+  cursor: default;
+}
+
+/* color data modal */
+
+.modalContainer--colorData {
+  display: none;
+  top: 20%;
+  left: 50%;
+  margin-left: -170px; /* half of width, to center */
+  width: 340px;
+  min-width: 340px;
+  height: auto;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+}
+
+/* On phones other modals fill the screen; this one is small, so keep it compact */
+@media only screen and (max-width: 640px) {
+  .modalContainer.modalContainer--colorData {
+    top: 20%;
+    bottom: auto;
+    left: 5%;
+    right: 5%;
+    width: 90%;
+    min-width: 0;
+    height: auto;
+    margin-left: 0;
+  }
+}
+
+/* Only the header drags this modal (see scripts.js), so the body keeps a normal cursor */
+.modalContainer--colorData:hover {
+  cursor: default;
+}
+
+.modalContainer--colorData .modalInnerContainer {
+  overflow-y: auto; /* only show a scrollbar if the window is very short */
+  padding-bottom: 1.5rem;
+}
+
+/* One row per color: hex text on the left, outlined swatch on the right */
+.colorRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border: 1px solid lime;
+  background: transparent;
+  font-family: "Courier New", monospace;
+  color: #000000;
+}
+
+.colorRow__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.colorRow__label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.colorRow__hex {
+  font-size: 1.5rem;
+  font-weight: bold;
+  user-select: all; /* one click selects the whole code for copying */
+}
+
+/* The swatch: green outline, filled with the example color (set by scripts.js) */
+.colorSwatch {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border: 1px solid lime;
+  box-sizing: border-box;
+}
+
+/* bandcamp modals*/
+
+.modalContainer--uploadIThought {
+  animation: morphFromInverse 180s infinite; /* shifting color background, starting at the inverted color */
+  display: none;
+  top: 15%;
+  bottom: 5%;
+  right: 15%;
+  width: 400px; /* fixed: frames the 350px Bandcamp player instead of stretching with the window */
+  height: 80vh;
+  /*border: -5px #ff6347;*/
+  box-shadow: 0px 0px 32px #ff6347;
+
+}
+
+.modalContainer--uploadIIThoughts {
+  animation: morphFromInverse 180s infinite; /* shifting color background, starting at the inverted color */
+  display: none;
+  top: 20%;
+  bottom: 5%;
+  right: 10%;
+  width: 400px; /* fixed: frames the 350px Bandcamp player instead of stretching with the window */
+  height: 80vh;
+  /*border: 5px #ff6347;*/
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+/* march composites modals*/
+
+.modalContainer--dancingTriangle {
+  display:none;
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+.dancingTrianglePlayer{
+  visibility: hidden;
+  height: 0px;
+}
+
+.modalContainer--hausaufgabe {
+  background-color: transparent;
+  /*box-shadow: 0px 0px 32px #ff6347;*/
+}
+
+.modalContainer--ballet {
+  display: none;
+  top: 20%;
+  left: 50%;
+  margin-left: -200px; /* Half of width to center */
+  width: 400px; /* Fixed width */
+  height: 300px; /* Fixed height */
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+.modalContainer--ballet video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.modalContainer--marchComp3-6 {
+  display:none;
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+.comp3-6Player{
+  visibility: hidden;
+  height: 0px;
+}
+
+.modalContainer--marchComp3-8 {
+  display:none;
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+.modalContainer--marchComp3-18 {
+  display:none;
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+.modalContainer--marchComp3-31 {
+  display:none;
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+.modalContainer--mossComposite {
+  display:none;
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+.modalContainer--beees01 {
+  display:none;
+  top: 20%;
+  left: 50%;
+  margin-left: -200px; /* Half of width to center */
+  width: 400px; /* Fixed width */
+  height: 300px; /* Fixed height */
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+.modalContainer--beees01 video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.modalContainer--beees02 {
+  display:none;
+  top: 20%;
+  left: 50%;
+  margin-left: -200px; /* Half of width to center */
+  width: 400px; /* Fixed width */
+  height: 300px; /* Fixed height */
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+.modalContainer--beees02 video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.modalContainer--beees03 {
+  display:none;
+  top: 20%;
+  left: 50%;
+  margin-left: -200px; /* Half of width to center */
+  width: 400px; /* Fixed width */
+  height: 300px; /* Fixed height */
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+.modalContainer--beees03 video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* people doing moves: portrait video (540 x 640) */
+.modalContainer--peopleDoingMoves {
+  display:none;
+  top: 10%;
+  left: 50%;
+  margin-left: -180px; /* Half of width to center */
+  width: 360px;
+  min-width: 0; /* the generic modal minimum is wider than this portrait video */
+  aspect-ratio: 27 / 32;
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+.modalContainer--peopleDoingMoves video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* photon playground modals*/
+
+.modalContainer--photonPlayground {
+  display:none;
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+}
+
+/* horses modal*/
+
+.modalContainer--horses {
+  display:none;
+  top: 20%;
+  left: 50%;
+  margin-left: -280px; /* Half of width to center */
+  width: 580px; /* Slightly wider to prevent tightness */
+  height: 420px; /* Slightly taller to prevent tightness */
+  background-color: #eaeaea;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+}
+
+.modalContainer--horses iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* wesleyan birds modal*/
+
+.modalContainer--wesleyanBirds {
+  display:none;
+  top: 20%;
+  left: 50%;
+  margin-left: -280px; /* Half of width to center */
+  width: 580px; /* Slightly wider to prevent tightness */
+  height: 420px; /* Slightly taller to prevent tightness */
+  background-color: #eaeaea;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+}
+
+.modalContainer--wesleyanBirds iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* dancy arms modal*/
+
+.modalContainer--dancyArms {
+  display:none;
+  top: 20%;
+  left: 50%;
+  margin-left: -280px; /* Half of width to center */
+  width: 580px; /* Slightly wider to prevent tightness */
+  height: 420px; /* Slightly taller to prevent tightness */
+  background-color: #eaeaea;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+}
+
+.modalContainer--dancyArms iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* dancers modal - optimized for vertical video */
+
+.modalContainer--dancers {
+  display:none;
+  top: 15%;
+  left: 50%;
+  margin-left: -200px; /* Half of width to center */
+  width: 400px; /* Narrower for vertical video */
+  height: 600px; /* Taller for vertical video */
+  background-color: #eaeaea;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+}
+
+.modalContainer--dancers iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+  aspect-ratio: 9 / 16; /* Maintain vertical aspect ratio */
+}
+
+/* mercuralia modal - self-referential GIF */
+
+.modalContainer--mercuralia {
+  display: none;
+  top: 20%;
+  left: 50%;
+  margin-left: -200px; /* Half of width to center */
+  width: 400px;
+  height: 300px;
+  background-color: transparent;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+}
+
+.modalContainer--mercuralia img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* grass modal*/
+
+.modalContainer--grass {
+  display:none;
+  top: 20%;
+  left: 50%;
+  margin-left: -280px; /* Half of width to center */
+  width: 580px; /* Slightly wider to prevent tightness */
+  height: 420px; /* Slightly taller to prevent tightness */
+  background-color: #eaeaea;
+  box-shadow: 0px 0px 32px #ff6347;
+  animation: morphFromInverse 180s infinite;
+}
+
+.modalContainer--grass iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* YouTube drag handle */
+.youtubeDragHandle {
+  height: 8px;
+  width: 100%;
+  background: transparent;
+  cursor: move;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+
+/* Header box: transparent with a lime outline. Lime is used for the outline only;
+   the text takes the inverted random color (set on .modalHeader by the page scripts). */
+.modalHeader {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 3rem;
+  box-sizing: border-box;
+  border: 1px solid lime;
+  background-color: transparent;
+  color: #000000; /* fallback; replaced by the inverted color */
+}
+
+.modalHeader:hover {
+  cursor: move;
+}
+
+/* Title: the same font as the LAND BUOY logo, sized to fit inside the header.
+   The page scripts shrink the font further if a long title would overflow. */
+.modalTitle {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0.5rem;
+  font-family: "MingLiU", serif;
+  font-style: italic;
+  font-stretch: ultra-expanded;
+  font-weight: bold;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  color: inherit; /* takes the header's (inverted) color */
+  text-transform: none;
+  text-align: center;
+}
+
+.modalInnerContainer {
+  flex-grow: 1;
+  overflow-y: scroll;
+  /*overflow-y: hidden; */
+  padding: 0 1rem 1rem 1rem;
+}
+
+.modalContainer--resume .modalInnerContainer::after {
+  position: absolute;
+  content: "";
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4rem;
+  background: linear-gradient(
+    -180deg,
+    rgba(234, 234, 234, 0) 0%,
+    rgba(234, 234, 234, 1) 80%
+  );
+}
+
+.modalInnerContainer iframe {
+  position: relative;
+  top: 0; /* header is now a visible box, so the player sits just beneath it */
+}
+
+.modalText {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.modalText--italic {
+  font-weight: bold;
+  font-style: italic;
+}
+
+.modalText--link {
+  text-decoration: underline;
+  color: #000000;
+}
+
+.modalText--link:hover {
+  font-style: italic;
+}
+
+.modalText--emailLink {
+  text-decoration: underline;
+  color: #000000;
+  display: block;
+}
+
+.modalText--emailLink:hover {
+  font-style: italic;
+}
+
+/* Aqua buttons */
+
+.aquaButton {
+  color: var(--lime-text, lime); /* the X is lime (black on a lime-ish page), whatever color the header text takes */
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto; /* stays a circle when a flex header (the game windows) is narrow */
+  display: inline-block;
+  position: absolute;
+  left: 1rem;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-in-out;
+  /* Ensure proper touch handling */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* Prevent text selection */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  /* Ensure proper z-index */
+  z-index: 10001;
+  position: relative;
+  /* Better cursor for accessibility */
+  cursor: pointer;
+}
+
+.aquaButton::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  top: 1px;
+  z-index: 1;
+  left: 15%;
+  right: 15%;
+  height: 60%;
+  border-radius: 50%;
+}
+
+.aquaButton::before {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+  bottom: 5%;
+  left: 5%;
+  right: 5%;
+  height: 50%;
+  border-radius: 9999px;
+  filter: blur(6px);
+  mix-blend-mode: overlay;
+  z-index: 2;
+}
+
+.aquaButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.aquaButton:active {
+  transform: translateY(-1px);
+  box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.aquaButton--resume {
+  background: #0167cc;
+}
+
+.aquaButton--resume:hover {
+  background: #2191ff;
+}
+
+.aquaButton--resume:active {
+  background: #0b80f3;
+}
+
+.aquaButton--info,
+.aquaButton--waaavesGuide,
+.aquaButton--waaavesApp {
+  background: #04c204;
+}
+
+.aquaButton--info:hover,
+.aquaButton--waaavesGuide:hover,
+.aquaButton--waaavesApp:hover {
+  background: #12ee12;
+}
+
+.aquaButton--info:active,
+.aquaButton--waaavesGuide:active,
+.aquaButton--waaavesApp:active {
+  background: #06c506;
+}
+
+.aquaButton--uploadIThought {
+  background: #04c204;
+}
+
+.aquaButton--uploadIThought:hover {
+  background: #12ee12;
+}
+
+.aquaButton--uploadIThought:active {
+  background: #06c506;
+}
+
+.aquaButton--uploadIIThoughts {
+  background: #04c204;
+}
+
+.aquaButton--uploadIIThoughts:hover {
+  background: #12ee12;
+}
+
+.aquaButton--uploadIIThoughts:active {
+  background: #06c506;
+}
+
+.aquaButton--moss {
+  background: #04c204;
+}
+
+.aquaButton--moss:hover {
+  background: #12ee12;
+}
+
+.aquaButton--moss:active {
+  background: #06c506;
+}
+
+
+/* For screens smaller than 640px */
+
+@media only screen and (max-width: 640px) {
+  /* Phones: the logo gets its own row, the two title-bar buttons sit side by side below it */
+  .titleBar {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    row-gap: 8px;
+  }
+  .titleBar .logoContainer {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .titleBar .titleBar__left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .titleBar .titleBar__right {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .nav {
+    right: 32px;
+    left: 32px;
+    width: auto; /* with left/right set, 100% width pushed the row off-center */
+  }
+  .innerContainer {
+    width: 80%;
+  }
+  .modalContainer {
+    top: 5%;
+    left: 5%;
+    right: 5%;
+    bottom: 5%;
+    height: 90%;
+    width: 90%;
+    min-width: auto;
+    max-width: 90vw;
+    max-height: 80vh;
+  }
+  
+  .modalContainer:hover {
+    cursor: default; /* Remove desktop cursor on mobile */
+  }
+  
+  /* Make modal headers touch-friendly */
+  .modalHeader {
+    min-height: 44px; /* iOS recommended minimum touch target */
+    padding: 8px;
+    cursor: move;
+    touch-action: none;
+    position: relative;
+  }
+  
+  /* Add visual drag handle for mobile */
+  .modalHeader::after {
+    content: "⋮⋮⋮";
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: inherit;
+    letter-spacing: 2px;
+  }
+  
+  /* Prevent touch events from bubbling to parent elements */
+  .modalHeader {
+    touch-action: pan-x pan-y;
+  }
+  
+  /* Responsive horses modal for mobile */
+  .modalContainer--horses {
+    width: 90vw;
+    max-width: 580px;
+    height: auto;
+    min-height: 420px;
+    top: 10%;
+    left: 50%;
+    margin-left: -45vw; /* Half of 90vw */
+  }
+  
+  @media (min-width: 580px) {
+    .modalContainer--horses {
+      margin-left: -290px; /* Half of max-width for larger screens */
+    }
+  }
+  
+  .modalContainer--horses iframe {
+    width: calc(100% - 20px);
+    height: 56.25vw; /* 16:9 aspect ratio */
+    max-height: 315px;
+    max-width: 560px;
+    margin: 10px;
+  }
+  
+  /* Responsive wesleyan birds modal for mobile */
+  .modalContainer--wesleyanBirds {
+    width: 90vw;
+    max-width: 580px;
+    height: auto;
+    min-height: 420px;
+    top: 10%;
+    left: 50%;
+    margin-left: -45vw; /* Half of 90vw */
+  }
+  
+  @media (min-width: 580px) {
+    .modalContainer--wesleyanBirds {
+      margin-left: -290px; /* Half of max-width for larger screens */
+    }
+  }
+  
+  .modalContainer--wesleyanBirds iframe {
+    width: calc(100% - 20px);
+    height: 56.25vw; /* 16:9 aspect ratio */
+    max-height: 315px;
+    max-width: 560px;
+    margin: 10px;
+  }
+  
+  /* Responsive dancy arms modal for mobile */
+  .modalContainer--dancyArms {
+    width: 90vw;
+    max-width: 580px;
+    height: auto;
+    min-height: 420px;
+    top: 10%;
+    left: 50%;
+    margin-left: -45vw; /* Half of 90vw */
+  }
+  
+  @media (min-width: 580px) {
+    .modalContainer--dancyArms {
+      margin-left: -290px; /* Half of max-width for larger screens */
+    }
+  }
+  
+  .modalContainer--dancyArms iframe {
+    width: calc(100% - 20px);
+    height: 56.25vw; /* 16:9 aspect ratio */
+    max-height: 315px;
+    max-width: 560px;
+    margin: 10px;
+  }
+  
+  /* Responsive dancers modal for mobile - vertical video */
+  .modalContainer--dancers {
+    width: 80vw;
+    max-width: 400px;
+    height: auto;
+    min-height: 600px;
+    top: 5%;
+    left: 50%;
+    margin-left: -40vw; /* Half of 80vw */
+  }
+  
+  @media (min-width: 400px) {
+    .modalContainer--dancers {
+      margin-left: -200px; /* Half of max-width for larger screens */
+    }
+  }
+  
+  .modalContainer--dancers iframe {
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    aspect-ratio: 9 / 16; /* Maintain vertical aspect ratio */
+    margin: 10px;
+  }
+  
+  /* Responsive mercuralia modal for mobile */
+  .modalContainer--mercuralia {
+    width: 80vw;
+    max-width: 400px;
+    height: auto;
+    min-height: 300px;
+    top: 10%;
+    left: 50%;
+    margin-left: -40vw; /* Half of 80vw */
+  }
+  
+  @media (min-width: 400px) {
+    .modalContainer--mercuralia {
+      margin-left: -200px; /* Half of max-width for larger screens */
+    }
+  }
+  
+  .modalContainer--mercuralia img {
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    margin: 10px;
+  }
+  
+  /* Responsive grass modal for mobile */
+  .modalContainer--grass {
+    width: 90vw;
+    max-width: 580px;
+    height: auto;
+    min-height: 420px;
+    top: 10%;
+    left: 50%;
+    margin-left: -45vw; /* Half of 90vw */
+  }
+  
+  @media (min-width: 580px) {
+    .modalContainer--grass {
+      margin-left: -290px; /* Half of max-width for larger screens */
+    }
+  }
+  
+  .modalContainer--grass iframe {
+    width: calc(100% - 20px);
+    height: 56.25vw; /* 16:9 aspect ratio */
+    max-height: 315px;
+    max-width: 560px;
+    margin: 10px;
+  }
+  
+  /* Responsive ballet modal for mobile */
+  .modalContainer--ballet {
+    width: 80vw;
+    max-width: 400px;
+    height: 60vw;
+    max-height: 300px;
+    top: 15%;
+    left: 50%;
+    margin-left: -40vw; /* Half of 80vw */
+  }
+  
+  @media (min-width: 500px) {
+    .modalContainer--ballet {
+      margin-left: -200px; /* Half of max-width for larger screens */
+    }
+  }
+  
+  /* Responsive people doing moves modal for mobile */
+  .modalContainer--peopleDoingMoves {
+    width: 70vw;
+    max-width: 360px;
+    top: 12%;
+    left: 50%;
+    margin-left: -35vw; /* Half of 70vw */
+  }
+
+  @media (min-width: 515px) {
+    .modalContainer--peopleDoingMoves {
+      margin-left: -180px; /* Half of max-width for larger screens */
+    }
+  }
+
+  /* Responsive beees modals for mobile */
+  .modalContainer--beees01,
+  .modalContainer--beees02,
+  .modalContainer--beees03 {
+    width: 80vw;
+    max-width: 400px;
+    height: 60vw;
+    max-height: 300px;
+    top: 15%;
+    left: 50%;
+    margin-left: -40vw; /* Half of 80vw */
+  }
+  
+  @media (min-width: 500px) {
+    .modalContainer--beees01,
+    .modalContainer--beees02,
+    .modalContainer--beees03 {
+      margin-left: -200px; /* Half of max-width for larger screens */
+    }
+  }
+}

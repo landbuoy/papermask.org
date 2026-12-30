@@ -1,0 +1,38 @@
+.nav .button.button--person,
+.titleBar .button.button--person {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  height: 44px;
+  margin: 8px;
+  padding: 0 0.75rem;
+  border: 1px solid lime;
+  background-color: var(--morph-start, black);
+  color: var(--page-bg, #000000);
+  font-family: "MingLiU", serif;
+  font-style: italic;
+  font-stretch: ultra-expanded;
+  font-weight: bold;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.titleBar .titleBar__left {
+  display: flex;
+  align-items: center;
+}
+
+.titleBar .button.button--person {
+  margin: 0;
+}
+
+.nav .button.button--person:hover,
+.titleBar .button.button--person:hover {
+  box-shadow: 0px 0px 32px var(--morph-start, #ff6347);
+}

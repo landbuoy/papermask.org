@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>PAPERMASK</title>
+  <script src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+  <script src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" integrity="sha512-uto9mlQzrs59VwILcLiRYeLKPPbS/bT71da/OEBYEwcdNUk8jYIy+D176RYoop1Da+f9mvkYrmj5MCLZWEtQuA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery-ui-touch-punch@0.2.3/jquery.ui.touch-punch.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <link rel="stylesheet" type="text/css" href="assets/css/gallery3d.css?v=2" />
+  <link rel="stylesheet" type="text/css" href="papermask.css" />
+  <script>window.PAPERMASK_ROOT = ""; window.PAPERMASK_PAGE = "index.html";</script>
+</head>
+<body>
+  <div class="mainContainer">
+    <div class="titleBar">
+      <div class="titleBar__left"></div>
+      <div class="logoContainer">
+        <div class="logoContainer__inner">PAPERMASK</div>
+      </div>
+      <div class="titleBar__right">
+        <div class="button button--gallery3d" role="button" tabindex="0">3D Gallery</div>
+        <div class="button--galleryHands" role="button" tabindex="0" title="Hands" aria-label="Hands" aria-pressed="false">
+          <img class="button--galleryHands__icon" src="assets/img/hands.png" alt="Hands" />
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav__modules">
+        <a class="button button--person" href="https://landbuoy.xyz">Max Coker</a>
+        <a class="button button--person" href="lars/">Lars MacGhee</a>
+      </div>
+    </nav>
+  </div>
+
+  <div id="galleryHud" hidden>
+    <span class="galleryHud__hint" id="galleryHint">click to look · wasd / arrows to walk · esc frees the mouse · one door goes back · the other door goes onward</span>
+  </div>
+  <div id="galleryStage"></div>
+  <div id="galleryWallDom" hidden>
+    <div id="galleryYoutubeWall" class="galleryYoutubeWall" hidden></div>
+  </div>
+  <div id="galleryStick" hidden aria-hidden="true"><div id="galleryStickNub"></div></div>
+
+  <script src="gallery/manifest.js"></script>
+  <script src="assets/js/papermask.js"></script>
+  <script src="assets/js/galleryHost.js"></script>
+</body>
+</html>
