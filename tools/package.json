@@ -1,0 +1,16 @@
+{
+  "name": "papermask-tools",
+  "private": true,
+  "description": "Converts the visible objects in a Rhino file into a model for a papermask space.",
+  "type": "module",
+  "scripts": {
+    "convert": "node --no-warnings rhino-to-space.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.1.0",
+    "@gltf-transform/extensions": "^4.1.0",
+    "@gltf-transform/functions": "^4.1.0",
+    "meshoptimizer": "^0.22.0",
+    "rhino3dm": "^8.17.0"
+  }
+}

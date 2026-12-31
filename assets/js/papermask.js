@@ -29,7 +29,6 @@ $(document).ready(function () {
   var c2 = invertColor(c1);
   $(".mainContainer").css("background-color", c1);
   $(".logoContainer").css("color", c2);
-  window.galleryColors = { c1: c1, c2: c2 };
   document.documentElement.style.setProperty("--morph-start", c2);
   document.documentElement.style.setProperty("--page-bg", c1);
 

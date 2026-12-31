@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Puppet Dance</title>
+  <script src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="../../style.css" />
+  <link rel="stylesheet" type="text/css" href="../../papermask.css?v=5" />
+  <link rel="stylesheet" type="text/css" href="../../assets/css/space.css?v=1" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script>
+    window.SPACE = {
+      model: "model.glb?v=1",
+      floor: 0,
+      ceiling: 7.4,
+      start: { at: [-26.0, 16.6], lookAt: [-32.8, 2.0, 18.05] },
+      focus: [-32.8, 1.5, 18.05],
+      overviewFrom: [-0.1, 0.8, -0.9],
+      background: "#141018",
+      saturation: 0.45,
+      pulp: { layers: ["pp heptagon", "buttress"], dye: 0.75 },
+      building: "../turner-gallery.js?v=10",
+      hide: ["Plaster (3)", "immersive", "hanging hardware"],
+      layers: {
+        "buttress": { color: "#a87c84" },
+        "floor": { color: "#77726e", roughness: 0.7, concrete: 1, colorAbove: "#f2f1ee", cutAbove: 6 },
+        "catwalk": { color: "#77726e", concrete: true }
+      }
+    };
+  </script>
+</head>
+<body class="spacePage">
+  <div id="spaceStage"></div>
+  <div class="mainContainer">
+    <div class="titleBar">
+      <div class="titleBar__left">
+        <a class="button button--person" href="../../">PAPERMASK.ORG</a>
+      </div>
+      <div class="logoContainer">
+        <div class="logoContainer__inner">Puppet Dance</div>
+      </div>
+      <div class="titleBar__right">
+        <button type="button" class="button button--person" id="spaceToggle" hidden>Overview</button>
+      </div>
+    </div>
+  </div>
+  <div id="spaceHint">loading</div>
+  <div id="spaceStick" aria-hidden="true"><div id="spaceStickNub"></div></div>
+
+  <script src="../../assets/js/papermask.js"></script>
+  <script type="module" src="../../assets/js/space.js?v=13"></script>
+</body>
+</html>
